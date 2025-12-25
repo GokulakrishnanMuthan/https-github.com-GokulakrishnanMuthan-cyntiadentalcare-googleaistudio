@@ -1,0 +1,7 @@
+{
+  "name": "Cyntia's Dental Care - Best Dental Clinic in Coimbatore",
+  "description": "A premium, production-ready dental clinic website for Cyntia's Dental Care in Coimbatore, featuring advanced treatments, family-friendly care, and a modern medical UI.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}

@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Requirements -->
+    <title>Best Dental Clinic in Coimbatore | Cyntia’s Dental Care</title>
+    <meta name="description" content="Cyntia’s Dental Care in Vadavalli, Coimbatore offers gentle, painless, and advanced dental treatments. Specializing in Root Canal, Braces, and Kids Dentistry in a hygienic environment.">
+    <meta name="keywords" content="Best Dental Clinic in Coimbatore, Dentist in Vadavalli, Root Canal Coimbatore, Braces Coimbatore, Kids Dentistry Coimbatore, Cyntia's Dental Care, Painless Dentist Coimbatore">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="Best Dental Clinic in Coimbatore | Cyntia’s Dental Care">
+    <meta property="og:description" content="Gentle & Advanced Dental Care for your whole family. Experience painless treatments at Cyntia’s Dental Care, Coimbatore.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80">
+    <meta property="og:type" content="website">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #1E88E5;
+            --primary-dark: #1565C0;
+            --secondary: #2BBBAD;
+            --accent: #F4C430;
+            --bg: #FFFFFF;
+            --bg-light: #F9FAFB;
+            --text-dark: #1F2937;
+            --text-gray: #64748B;
+            --error: #EF4444;
+            --success: #10B981;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.12);
+            --radius: 1.25rem;
+            --radius-lg: 3rem;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Interaction Cursors */
+        a, button, input[type="submit"], select, .logo, .service-card, .testimonial-card, .carousel-nav, .quote-box, .feature-card {
+            cursor: pointer;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 0;
+            position: relative;
+        }
+
+        /* Animation System */
+        .reveal { 
+            opacity: 0; 
+            transform: translateY(30px); 
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94); 
+            will-change: transform, opacity;
+        }
+        .reveal-left { 
+            opacity: 0; 
+            transform: translateX(-40px); 
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94); 
+            will-change: transform, opacity;
+        }
+        .reveal-right { 
+            opacity: 0; 
+            transform: translateX(40px); 
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94); 
+            will-change: transform, opacity;
+        }
+        
+        /* Active States */
+        .active.reveal, .active.reveal-left, .active.reveal-right { 
+            opacity: 1; 
+            transform: translate(0, 0); 
+        }
+
+        .stagger-container .stagger-item {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .active.stagger-container .stagger-item {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .stagger-item:nth-child(1) { transition-delay: 0.1s; }
+        .stagger-item:nth-child(2) { transition-delay: 0.2s; }
+        .stagger-item:nth-child(3) { transition-delay: 0.3s; }
+        .stagger-item:nth-child(4) { transition-delay: 0.4s; }
+        .stagger-item:nth-child(5) { transition-delay: 0.5s; }
+        .stagger-item:nth-child(6) { transition-delay: 0.6s; }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0);
+            backdrop-filter: blur(0px);
+            z-index: 2000;
+            padding: 1.5rem 0;
+            transition: all 0.4s ease;
+            border-bottom: 1px solid transparent;
+        }
+
+        header.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            box-shadow: 0 4px 30px rgba(0,0,0,0.03);
+        }
+
+        .header-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--primary); font-weight: 800; font-size: 1.4rem; }
+        .logo-icon { width: 42px; height: 42px; background: linear-gradient(135deg, var(--primary), #64b5f6); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; }
+
+        nav ul { list-style: none; display: flex; gap: 2.25rem; }
+        nav a { text-decoration: none; color: var(--text-dark); font-weight: 600; font-size: 0.95rem; transition: 0.3s; }
+        nav a:hover { color: var(--primary); }
+
+        .btn-header-cta {
+            background: var(--primary);
+            color: white !important;
+            padding: 0.75rem 1.75rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            box-shadow: 0 8px 15px rgba(30, 136, 229, 0.2);
+        }
+        .btn-header-cta:hover { transform: translateY(-3px); box-shadow: 0 12px 25px rgba(30, 136, 229, 0.3); }
+
+        .menu-toggle { display: none; background: none; border: none; color: var(--primary); font-size: 1.8rem; }
+
+        /* Hero */
+        .hero { background: radial-gradient(circle at 75% 25%, #f0f9ff, #fff 55%); padding-top: 140px; }
+        .hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; align-items: center; }
+        .hero-content h1 { font-size: clamp(2.5rem, 5vw, 4.8rem); line-height: 1.1; font-weight: 800; margin-bottom: 2rem; }
+        .hero-content h1 span { color: var(--primary); }
+        .hero-content p { font-size: 1.25rem; color: var(--text-gray); margin-bottom: 2.5rem; max-width: 550px; }
+        
+        /* Button Alignment Fix */
+        .hero-btns { 
+            display: flex; 
+            gap: 1.25rem; 
+            align-items: center; 
+            flex-wrap: wrap;
+        }
+
+        .btn-primary { background: var(--primary); color: white; padding: 1.2rem 2.5rem; border-radius: var(--radius); text-decoration: none; font-weight: 700; transition: 0.3s; display: inline-block; box-shadow: 0 10px 30px rgba(30, 136, 229, 0.15); border: none; text-align: center; }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-4px); box-shadow: 0 15px 35px rgba(30, 136, 229, 0.25); }
+        .btn-outline { border: 2.5px solid var(--primary); color: var(--primary); padding: 1.2rem 2.5rem; border-radius: var(--radius); text-decoration: none; font-weight: 700; transition: 0.3s; display: inline-block; text-align: center; }
+        .btn-outline:hover { background: var(--primary); color: white; transform: translateY(-4px); }
+
+        .hero-image img { width: 100%; border-radius: 40px; box-shadow: var(--shadow-lg); border: 12px solid white; transition: 0.5s; }
+
+        /* Section Header */
+        .section-header { text-align: center; margin-bottom: 4rem; width: 100%; }
+        .section-header h2 { font-size: 3rem; font-weight: 800; margin-bottom: 1.2rem; }
+        .divider { width: 70px; height: 5px; background: var(--secondary); margin: 0 auto 1.5rem; border-radius: 10px; }
+
+        /* General Column Layouts */
+        .flex-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+
+        /* Services */
+        .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; width: 100%; }
+        .service-card { background: white; padding: 3rem; border-radius: var(--radius-lg); transition: all 0.4s ease; border: 1px solid rgba(0,0,0,0.02); box-shadow: var(--shadow); height: 100%; }
+        .service-card:hover { transform: translateY(-12px); box-shadow: var(--shadow-lg); border-color: var(--primary); }
+        .service-icon { width: 64px; height: 64px; background: #eff6ff; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin-bottom: 2rem; color: var(--primary); }
+
+        /* Doctor Profile */
+        .doctor-img-wrapper { position: relative; z-index: 1; padding-right: 30px; padding-bottom: 30px; }
+        .doctor-img-wrapper img { width: 100%; border-radius: 3rem; box-shadow: var(--shadow-lg); position: relative; z-index: 2; border: 10px solid white; }
+        .doctor-img-wrapper::after { content: ''; position: absolute; top: 40px; left: 40px; right: 0; bottom: 0; border: 5px solid var(--secondary); border-radius: 3.5rem; z-index: 0; }
+        .quote-box { background: var(--bg-light); padding: 2.5rem; border-radius: 2rem; border-left: 6px solid var(--primary); box-shadow: var(--shadow); margin-top: 2rem; }
+
+        /* Why Choose Us */
+        .features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; width: 100%; }
+        .feature-card { background: white; padding: 2.5rem; border-radius: 2rem; border: 1px solid rgba(0,0,0,0.03); box-shadow: var(--shadow); transition: 0.4s; text-align: center; }
+        .feature-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-lg); }
+        .feature-icon { font-size: 2.5rem; margin-bottom: 1.5rem; display: block; }
+
+        /* Testimonials */
+        .testimonial-carousel { display: flex; overflow-x: auto; gap: 2rem; padding: 2rem 0.5rem; scroll-snap-type: x mandatory; scrollbar-width: none; }
+        .testimonial-carousel::-webkit-scrollbar { display: none; }
+        .testimonial-card { flex: 0 0 380px; background: white; padding: 3rem; border-radius: 2.5rem; box-shadow: var(--shadow); scroll-snap-align: start; transition: 0.4s; border: 1px solid #f3f4f6; }
+        
+        .carousel-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 56px; height: 56px; background: var(--primary); color: white; border-radius: 50%; border: none; z-index: 10; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-lg); }
+        .carousel-nav.prev { left: -28px; opacity: 0; visibility: hidden; }
+        .carousel-nav.next { right: -28px; }
+
+        /* Contact */
+        .contact-container { display: grid; grid-template-columns: 1fr 1.3fr; background: white; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); width: 100%; }
+        .contact-info { background: var(--primary); color: white; padding: 4rem; }
+        .contact-form-side { padding: 4rem; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+        .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+        .form-group input, .form-group select, .form-group textarea { padding: 1.2rem; border: 1.5px solid #e5e7eb; border-radius: 1.2rem; background: #f9fafb; outline: none; width: 100%; font-size: 1rem; }
+
+        /* Footer */
+        footer { background: #0f172a; color: #94a3b8; padding: 6rem 0 3rem; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 4rem; padding-bottom: 4rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-grid, .flex-cols, .contact-container, .features-grid, .form-row { grid-template-columns: 1fr; gap: 3rem; }
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .header-right nav { display: none; }
+            .menu-toggle { display: block; }
+            .section-header h2 { font-size: 2.5rem; }
+        }
+
+        @media (max-width: 768px) {
+            .services-grid { grid-template-columns: 1fr; }
+            .testimonial-card { flex: 0 0 85vw; padding: 2rem; }
+            .carousel-nav { display: none; }
+            .hero-btns { flex-direction: column; width: 100%; }
+            .btn-primary, .btn-outline { width: 100%; }
+        }
+
+        /* Mobile Nav */
+        nav.mobile-active { display: flex !important; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: white; z-index: 3000; flex-direction: column; justify-content: center; align-items: center; gap: 2.5rem; }
+        nav.mobile-active ul { flex-direction: column; align-items: center; gap: 1.5rem; }
+        nav.mobile-active a { font-size: 1.4rem; font-weight: 700; }
+        .close-menu { position: absolute; top: 1.5rem; right: 1.5rem; font-size: 2.5rem; border: none; background: none; }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react/": "https://esm.sh/react@^19.2.3/"
+  }
+}
+</script>
+</head>
+<body>
+
+    <header id="header">
+        <div class="container header-content">
+            <a href="#" class="logo">
+                <div class="logo-icon">🦷</div>
+                Cyntia’s Dental
+            </a>
+            <div class="header-right">
+                <nav id="navbar">
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#doctor">Doctor</a></li>
+                        <li><a href="#testimonials">Reviews</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <a href="#contact" class="btn-header-cta">Book Appointment</a>
+                <button class="menu-toggle" id="menuBtn">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <nav id="mobileNav" style="display: none;">
+        <button class="close-menu" id="closeBtn">×</button>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#doctor">Doctor Profile</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content reveal-left active">
+                <div class="reveal active" style="background: #e3f2fd; color: #1e88e5; display: inline-block; padding: 0.5rem 1.25rem; border-radius: 50px; font-weight: 700; font-size: 0.8rem; margin-bottom: 2rem; text-transform: uppercase; letter-spacing: 2px;">
+                    Premier Family Dentistry in Coimbatore
+                </div>
+                <h1 class="reveal active">Advanced Care, <br><span>Gentle Smiles.</span></h1>
+                <p class="reveal active">At Cyntia's Dental Care, we combine the latest medical technology with a patient-first approach to provide pain-free excellence for your whole family.</p>
+                <div class="hero-btns reveal active">
+                    <a href="#contact" class="btn-primary">Schedule Appointment</a>
+                    <a href="#services" class="btn-outline">Our Treatments</a>
+                </div>
+            </div>
+            <div class="hero-image reveal-right active">
+                <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80" alt="Modern Dental Clinic in Coimbatore">
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Caring for Your Smile</h2>
+                <div class="divider"></div>
+                <p style="max-width: 750px; margin: 0 auto; color: var(--text-gray); font-size: 1.25rem;">Located in Coimbatore, we are committed to providing world-class dental treatments with a personal touch.</p>
+            </div>
+            <div class="flex-cols">
+                <div class="reveal-left">
+                    <h3 style="color: var(--text-dark); font-size: 2rem; margin-bottom: 1.5rem; font-weight: 800;">Modern, Painless & Hygienic</h3>
+                    <p style="margin-bottom: 1.5rem; color: var(--text-gray);">We believe a trip to the dentist should be something to look forward to. Our clinic features the latest digital diagnostics and strictly adheres to WHO-grade sterilization protocols.</p>
+                    <p style="color: var(--text-gray);">Our mission is to ensure every patient experiences 100% comfort. Whether it's a routine cleaning or a complex implant surgery, your well-being is our highest priority.</p>
+                </div>
+                <div class="doctor-img-wrapper reveal-right">
+                    <img src="https://images.unsplash.com/photo-1606811841660-1b51689ed3f2?auto=format&fit=crop&w=1200&q=80" alt="Clinical Excellence at Cyntia’s Dental">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" style="background: var(--bg-light);">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Our Dental Expertise</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="services-grid stagger-container reveal">
+                <div class="service-card stagger-item">
+                    <div class="service-icon">🦷</div>
+                    <h3>General Dentistry</h3>
+                    <p>Routine check-ups, high-quality fillings, and preventive care for the entire family.</p>
+                </div>
+                <div class="service-card stagger-item">
+                    <div class="service-icon">✨</div>
+                    <h3>Teeth Cleaning</h3>
+                    <p>Professional scaling and stain removal to keep your gums healthy and breath fresh.</p>
+                </div>
+                <div class="service-card stagger-item">
+                    <div class="service-icon">🔬</div>
+                    <h3>Root Canal</h3>
+                    <p>Advanced rotary endodontics to save your natural teeth with absolute precision and zero pain.</p>
+                </div>
+                <div class="service-card stagger-item">
+                    <div class="service-icon">📏</div>
+                    <h3>Braces & Aligners</h3>
+                    <p>State-of-the-art metal, ceramic, and invisible aligners for perfect dental alignment.</p>
+                </div>
+                <div class="service-card stagger-item">
+                    <div class="service-icon">🧸</div>
+                    <h3>Kids Dentistry</h3>
+                    <p>Gentle pediatric care designed to build a foundation for a lifetime of healthy smiles.</p>
+                </div>
+                <div class="service-card stagger-item">
+                    <div class="service-icon">💎</div>
+                    <h3>Cosmetic Design</h3>
+                    <p>Veneers, whitening, and smile makeovers to enhance your natural beauty and confidence.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="doctor">
+        <div class="container flex-cols">
+            <div class="doctor-img-wrapper reveal-left">
+                <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=700&q=80" alt="Dr. Cyntia - Lead Dentist in Coimbatore">
+            </div>
+            <div class="doctor-content reveal-right">
+                <div style="color: var(--secondary); font-weight: 800; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 1px;">Senior Specialist</div>
+                <h2 style="font-size: clamp(2.5rem, 4vw, 3.5rem); font-weight: 800; margin-bottom: 1.5rem;">Meet Dr. Cyntia</h2>
+                <p style="font-size: 1.3rem; color: var(--text-gray); margin-bottom: 2rem; font-weight: 500;">BDS, MDS (Prosthodontics) | 12 Years Experience</p>
+                <p style="margin-bottom: 2rem; color: var(--text-gray); font-size: 1.15rem; line-height: 1.8;">Dr. Cyntia is renowned for her gentle approach and expertise in complex restorative dentistry. With over a decade of clinical success in Coimbatore, she has transformed thousands of smiles.</p>
+                <div class="quote-box">
+                    <p style="font-style: italic; color: var(--text-dark); font-weight: 600;">"Dentistry is not just about fixing teeth; it's about restoring confidence and improving overall health. We treat every patient like our own family."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="background: var(--bg-light);">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Why Choose Us?</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="features-grid stagger-container reveal">
+                <div class="feature-card stagger-item">
+                    <span class="feature-icon">🏅</span>
+                    <h4 style="margin-bottom: 1rem; font-weight: 800;">Expert Dentist</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-gray);">Years of success in complex clinical cases.</p>
+                </div>
+                <div class="feature-card stagger-item">
+                    <span class="feature-icon">⚡</span>
+                    <h4 style="margin-bottom: 1rem; font-weight: 800;">Painless Care</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-gray);">Latest tech for minimal discomfort during procedures.</p>
+                </div>
+                <div class="feature-card stagger-item">
+                    <span class="feature-icon">🛡️</span>
+                    <h4 style="margin-bottom: 1rem; font-weight: 800;">Ultra Hygienic</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-gray);">WHO standards of sterilization for every patient.</p>
+                </div>
+                <div class="feature-card stagger-item">
+                    <span class="feature-icon">💸</span>
+                    <h4 style="margin-bottom: 1rem; font-weight: 800;">Affordable</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-gray);">Transparent pricing with high-quality outcomes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Patient Testimonials</h2>
+                <div class="divider"></div>
+                <p style="margin-top: -1.5rem; color: var(--text-gray);">Trusted by families across Coimbatore</p>
+            </div>
+            <div class="testimonial-container-outer reveal">
+                <button class="carousel-nav prev" id="prevBtn" aria-label="Previous Review">←</button>
+                <div class="testimonial-carousel" id="testimonialCarousel">
+                    <div class="testimonial-card">
+                        <div style="color: var(--accent); margin-bottom: 1.25rem; font-size: 1.2rem;">★★★★★</div>
+                        <p style="margin-bottom: 2rem; font-style: italic; color: var(--text-gray);">"The best experience I've ever had at a dentist. Dr. Cyntia is incredibly patient and explains everything clearly. Painless root canal!"</p>
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div style="width: 48px; height: 48px; background: #eff6ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--primary);">RK</div>
+                            <div>
+                                <div style="font-weight: 800;">Rajesh Kumar</div>
+                                <div style="font-size: 0.85rem; color: var(--text-gray);">Saravanampatti, CBE</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div style="color: var(--accent); margin-bottom: 1.25rem; font-size: 1.2rem;">★★★★★</div>
+                        <p style="margin-bottom: 2rem; font-style: italic; color: var(--text-gray);">"My daughter used to be terrified of dentists. But after visiting Dr. Cyntia, she asks when we are going back! Excellent with kids."</p>
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div style="width: 48px; height: 48px; background: #eff6ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--primary);">PS</div>
+                            <div>
+                                <div style="font-weight: 800;">Priya S.</div>
+                                <div style="font-size: 0.85rem; color: var(--text-gray);">RS Puram, CBE</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div style="color: var(--accent); margin-bottom: 1.25rem; font-size: 1.2rem;">★★★★★</div>
+                        <p style="margin-bottom: 2rem; font-style: italic; color: var(--text-gray);">"Highly sterile and professional. Got my braces here and couldn't be happier with the results. Modern equipment and friendly staff."</p>
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div style="width: 48px; height: 48px; background: #eff6ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--primary);">AV</div>
+                            <div>
+                                <div style="font-weight: 800;">Arun Vijay</div>
+                                <div style="font-size: 0.85rem; color: var(--text-gray);">Peelamedu, CBE</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-nav next" id="nextBtn" aria-label="Next Review">→</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" style="background: var(--bg-light);">
+        <div class="container">
+            <div id="successMsg" style="display: none; background: #ecfdf5; color: #065f46; padding: 3rem; border-radius: 2.5rem; text-align: center; border: 1px solid #10b981; margin-bottom: 4rem;">
+                <h3 style="font-size: 1.8rem; margin-bottom: 1rem;">🎉 Slot Requested Successfully!</h3>
+                <p>Thank you for choosing Cyntia’s Dental Care. Our clinical team will contact you shortly to confirm your visit.</p>
+            </div>
+            <div class="contact-container" id="contactView">
+                <div class="contact-info reveal-left">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 3rem;">Visit Us Today</h2>
+                    <div style="margin-bottom: 2.5rem;">
+                        <h4 style="color: var(--accent); font-weight: 800; margin-bottom: 0.5rem; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px;">Clinic Location</h4>
+                        <p style="font-size: 1.1rem;">9-B, Behind Kattu Vinayagar Temple,<br>Om Ganesh Nagar, Vadavalli,<br>Coimbatore, Tamil Nadu 641041</p>
+                    </div>
+                    <div style="margin-bottom: 3rem;">
+                        <h4 style="color: var(--accent); font-weight: 800; margin-bottom: 0.5rem; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px;">Operating Hours</h4>
+                        <p style="font-size: 1.1rem;">Mon - Sat: 9:30 AM - 8:30 PM<br>Sun: 10:00 AM - 2:00 PM</p>
+                    </div>
+                    <div style="width: 100%; height: 240px; background: rgba(255,255,255,0.1); border-radius: 1.5rem; overflow: hidden; border: 1px solid rgba(255,255,255,0.2);">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3916.6848858!2d76.90632!3d11.02445!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTHCsDAxJzI4LjAiTiA3NsKwNTQnMjIuOCJF!5e0!3m2!1sen!2sin!4v1234567890" style="width:100%; height:100%; border:0;" loading="lazy" title="Map of Cyntia’s Dental Care"></iframe>
+                    </div>
+                </div>
+                <div class="contact-form-side reveal-right">
+                    <h2 style="margin-bottom: 2.5rem; color: var(--text-dark);">Book Appointment</h2>
+                    <form id="bookingForm" novalidate>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Patient Name</label>
+                                <input type="text" id="pName" placeholder="Full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" id="pEmail" placeholder="your@email.com" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Mobile Number</label>
+                                <input type="tel" id="pPhone" placeholder="10-digit mobile" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Preferred Date</label>
+                                <input type="date" id="pDate" required>
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 1.5rem;">
+                            <label>Interested Treatment</label>
+                            <select id="pTreatment">
+                                <option value="">Select Service</option>
+                                <option value="Root Canal">Root Canal</option>
+                                <option value="Braces">Braces & Aligners</option>
+                                <option value="Kids">Kids Dentistry</option>
+                                <option value="Cleaning">Teeth Cleaning</option>
+                                <option value="Implant">Dental Implants</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 2.5rem;">
+                            <label>Additional Notes</label>
+                            <textarea id="pNotes" rows="3" placeholder="Any specific concerns?"></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary" style="width: 100%; padding: 1.5rem; font-size: 1.1rem; border-radius: 1.2rem;">Confirm Request Now</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="reveal">
+                    <div class="footer-logo">🦷 Cyntia’s Dental</div>
+                    <p style="font-size: 0.9rem; line-height: 1.8;">The <span style="color: white;">Best Dental Clinic in Coimbatore</span>. Specialized treatments with a gentle touch at our modern center in Vadavalli.</p>
+                </div>
+                <div class="reveal">
+                    <h5 style="color: white; margin-bottom: 1.5rem;">Clinical Care</h5>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.8rem; font-size: 0.9rem;">
+                        <li>Advanced Root Canal</li>
+                        <li>Digital Orthodontics</li>
+                        <li>Pediatric Dental Care</li>
+                        <li>Laser Gum Therapy</li>
+                    </ul>
+                </div>
+                <div class="reveal">
+                    <h5 style="color: white; margin-bottom: 1.5rem;">Quick Links</h5>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.8rem; font-size: 0.9rem;">
+                        <li><a href="#home" style="color: inherit; text-decoration: none;">Home</a></li>
+                        <li><a href="#services" style="color: inherit; text-decoration: none;">Treatments</a></li>
+                        <li><a href="#doctor" style="color: inherit; text-decoration: none;">Doctor Profile</a></li>
+                        <li><a href="#contact" style="color: inherit; text-decoration: none;">Appointment</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div style="padding-top: 3rem; text-align: center; font-size: 0.85rem; opacity: 0.6;">
+                <p>&copy; 2024 Cyntia’s Dental Care Coimbatore. All rights reserved.</p>
+                <p style="margin-top: 0.8rem;">Dentist in Vadavalli | Om Ganesh Nagar | RS Puram | Coimbatore Medical</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Animation Logic: Intersection Observer
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                threshold: 0.15, // Trigger when 15% is visible
+                rootMargin: "0px"
+            };
+
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        // Optional: unobserve after showing once
+                        // revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all elements with reveal classes
+            const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .stagger-container');
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // Header scroll effect
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) header.classList.add('scrolled');
+                else header.classList.remove('scrolled');
+            });
+
+            // Mobile Menu
+            const menuBtn = document.getElementById('menuBtn');
+            const closeBtn = document.getElementById('closeBtn');
+            const mobileNav = document.getElementById('mobileNav');
+
+            if(menuBtn) {
+                menuBtn.addEventListener('click', () => {
+                    mobileNav.style.display = 'flex';
+                    mobileNav.classList.add('mobile-active');
+                    document.body.style.overflow = 'hidden'; // Prevent scroll
+                });
+            }
+
+            const hideMenu = () => {
+                mobileNav.style.display = 'none';
+                mobileNav.classList.remove('mobile-active');
+                document.body.style.overflow = '';
+            };
+            if(closeBtn) closeBtn.addEventListener('click', hideMenu);
+            mobileNav.querySelectorAll('a').forEach(link => link.addEventListener('click', hideMenu));
+
+            // Carousel Navigation
+            const carousel = document.getElementById('testimonialCarousel');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+
+            if (carousel) {
+                const updateCarouselNav = () => {
+                    if (carousel.scrollLeft > 25) {
+                        prevBtn.style.opacity = '1';
+                        prevBtn.style.visibility = 'visible';
+                    } else {
+                        prevBtn.style.opacity = '0';
+                        prevBtn.style.visibility = 'hidden';
+                    }
+                };
+
+                carousel.addEventListener('scroll', updateCarouselNav);
+                prevBtn.addEventListener('click', () => carousel.scrollBy({ left: -380, behavior: 'smooth' }));
+                nextBtn.addEventListener('click', () => carousel.scrollBy({ left: 380, behavior: 'smooth' }));
+                updateCarouselNav();
+            }
+
+            // Form Logic
+            const form = document.getElementById('bookingForm');
+            const successBox = document.getElementById('successMsg');
+            const formView = document.getElementById('contactView');
+
+            if(form) {
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    
+                    const name = document.getElementById('pName').value.trim();
+                    const phone = document.getElementById('pPhone').value.trim();
+                    const date = document.getElementById('pDate').value;
+                    const treatment = document.getElementById('pTreatment').value;
+
+                    if (name.length > 2 && phone.length === 10 && date && treatment) {
+                        formView.style.display = 'none';
+                        successBox.style.display = 'block';
+                        successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    } else {
+                        alert("Please fill in all required fields. (Phone must be 10 digits)");
+                    }
+                });
+            }
+
+            // Smooth scroll adjustments for fixed header
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === "#") return;
+                    
+                    const target = document.querySelector(targetId);
+                    if (target) {
+                        const offset = 90;
+                        const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                        window.scrollTo({ top, behavior: 'smooth' });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
